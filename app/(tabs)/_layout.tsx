@@ -1,55 +1,82 @@
-import { Text } from 'react-native';
+import { View } from 'react-native';
 import { Redirect, Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { colors } from '@/constants/app';
+import { BookmarkIcon, GridIcon, PersonIcon, StackIcon } from '@/components/Icons';
+import { fonts } from '@/constants/app';
 import { useStore } from '@/lib/store';
-
-function TabIcon({ glyph, focused }: { glyph: string; focused: boolean }) {
-  return <Text style={{ fontSize: 21, opacity: focused ? 1 : 0.35 }}>{glyph}</Text>;
-}
+import { useTheme } from '@/lib/theme';
 
 export default function TabsLayout() {
   const { t } = useTranslation();
-  const { onboarded } = useStore();
+  const { colors } = useTheme();
+  const { onboarded, savedIds } = useStore();
 
   if (!onboarded) return <Redirect href="/onboarding" />;
+
+  const inactive = colors.textTertiary;
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.accent,
-        tabBarInactiveTintColor: colors.textMuted,
-        tabBarStyle: { backgroundColor: colors.card },
+        tabBarInactiveTintColor: inactive,
+        tabBarStyle: {
+          backgroundColor: colors.bg,
+          borderTopWidth: 1,
+          borderTopColor: colors.hairline,
+        },
+        tabBarLabelStyle: {
+          fontFamily: fonts.uiMedium,
+          fontSize: 10.5,
+        },
+        sceneStyle: { backgroundColor: colors.bg },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: t('tabs.feed'),
-          tabBarIcon: ({ focused }) => <TabIcon glyph="⚡" focused={focused} />,
+          title: t('tabs.books'),
+          tabBarIcon: ({ color }) => <StackIcon color={String(color)} />,
         }}
       />
       <Tabs.Screen
         name="topics"
         options={{
           title: t('tabs.topics'),
-          tabBarIcon: ({ focused }) => <TabIcon glyph="🧭" focused={focused} />,
+          tabBarIcon: ({ color }) => <GridIcon color={String(color)} />,
         }}
       />
       <Tabs.Screen
         name="saved"
         options={{
           title: t('tabs.saved'),
-          tabBarIcon: ({ focused }) => <TabIcon glyph="🔖" focused={focused} />,
+          tabBarIcon: ({ color, focused }) => (
+            <View>
+              <BookmarkIcon color={String(color)} filled={focused} />
+              {savedIds.length > 0 && (
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: -1,
+                    right: -3,
+                    width: 6,
+                    height: 6,
+                    borderRadius: 3,
+                    backgroundColor: colors.accent,
+                  }}
+                />
+              )}
+            </View>
+          ),
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
           title: t('tabs.profile'),
-          tabBarIcon: ({ focused }) => <TabIcon glyph="👤" focused={focused} />,
+          tabBarIcon: ({ color }) => <PersonIcon color={String(color)} />,
         }}
       />
     </Tabs>

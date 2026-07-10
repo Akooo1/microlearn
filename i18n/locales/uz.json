@@ -81,5 +81,8 @@
   },
   "medium": {
     "book": "kitob"
+  },
+  "common": {
+    "back": "Orqaga"
   }
 }

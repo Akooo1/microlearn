@@ -1,64 +1,102 @@
-import { useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import IdeaCard from '@/components/IdeaCard';
-import { colors } from '@/constants/app';
-import { cards, type IdeaCard as IdeaCardData } from '@/data/cards';
+import BookRow from '@/components/BookRow';
+import { fonts } from '@/constants/app';
+import { booksByTopic, ideasInTopic } from '@/data/cards';
 import { useStore } from '@/lib/store';
+import { useTheme } from '@/lib/theme';
 
-export default function FeedScreen() {
+/** Home: the library. Books grouped by the user's selected topics. */
+export default function LibraryScreen() {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const { colors, topic } = useTheme();
   const { selectedTopics } = useStore();
-  const [pageHeight, setPageHeight] = useState(0);
 
-  const visibleCards = cards.filter((card) => selectedTopics.includes(card.topic));
+  const totalBooks = selectedTopics.reduce((s, tp) => s + booksByTopic(tp).length, 0);
+  const totalIdeas = selectedTopics.reduce((s, tp) => s + ideasInTopic(tp), 0);
 
   return (
-    <View
-      style={styles.container}
-      onLayout={(e) => setPageHeight(Math.round(e.nativeEvent.layout.height))}
+    <ScrollView
+      style={{ backgroundColor: colors.bg }}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + 24 }]}
+      showsVerticalScrollIndicator={false}
     >
-      {visibleCards.length === 0 ? (
+      <Text style={[styles.heading, { color: colors.text }]}>{t('library.title')}</Text>
+      <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+        {selectedTopics.length > 0
+          ? `${t('counts.books', { count: totalBooks })} · ${t('counts.ideas', { count: totalIdeas })}`
+          : t('library.subtitle')}
+      </Text>
+
+      {selectedTopics.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyText}>{t('feed.empty')}</Text>
+          <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('library.empty')}</Text>
         </View>
       ) : (
-        pageHeight > 0 && (
-          <FlatList<IdeaCardData>
-            data={visibleCards}
-            keyExtractor={(card) => card.id}
-            renderItem={({ item }) => <IdeaCard card={item} height={pageHeight} />}
-            pagingEnabled
-            decelerationRate="fast"
-            showsVerticalScrollIndicator={false}
-            getItemLayout={(_, index) => ({
-              length: pageHeight,
-              offset: pageHeight * index,
-              index,
-            })}
-          />
-        )
+        selectedTopics.map((tp) => {
+          const tc = topic(tp);
+          return (
+            <View key={tp} style={styles.section}>
+              <View style={[styles.sectionTag, { backgroundColor: tc.tint }]}>
+                <Text style={[styles.sectionTagLabel, { color: tc.deep }]}>#{t(`topics.${tp}`)}</Text>
+              </View>
+              <View style={styles.bookList}>
+                {booksByTopic(tp).map((book) => (
+                  <BookRow key={book.id} book={book} />
+                ))}
+              </View>
+            </View>
+          );
+        })
       )}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
+  content: {
+    paddingHorizontal: 24,
+    paddingBottom: 32,
+  },
+  heading: {
+    fontFamily: fonts.display,
+    fontSize: 28,
+    lineHeight: 34,
+  },
+  subtitle: {
+    fontFamily: fonts.ui,
+    fontSize: 13,
+    marginTop: 6,
   },
   empty: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 32,
+    paddingVertical: 64,
+    paddingHorizontal: 8,
   },
   emptyText: {
-    fontSize: 17,
-    lineHeight: 26,
-    color: colors.textMuted,
+    fontFamily: fonts.ui,
+    fontSize: 15,
+    lineHeight: 23,
     textAlign: 'center',
+  },
+  section: {
+    marginTop: 28,
+  },
+  sectionTag: {
+    alignSelf: 'flex-start',
+    borderRadius: 999,
+    paddingVertical: 6,
+    paddingHorizontal: 13,
+    marginBottom: 12,
+  },
+  sectionTagLabel: {
+    fontFamily: fonts.uiSemiBold,
+    fontSize: 12,
+    letterSpacing: 0.48,
+  },
+  bookList: {
+    gap: 12,
   },
 });

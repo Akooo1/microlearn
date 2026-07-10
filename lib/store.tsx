@@ -8,9 +8,12 @@ const TOPICS_STORAGE_KEY = 'fikr.topics';
 interface StoreValue {
   upvotedIds: string[];
   savedIds: string[];
+  /** Ideas the user has seen in the reader (for Profile stats). */
+  readIds: string[];
   toggleUpvote: (id: string) => void;
   toggleSave: (id: string) => void;
-  /** Topics the user wants in the feed. Persisted to AsyncStorage. */
+  markRead: (id: string) => void;
+  /** Topics the user wants in the library. Persisted to AsyncStorage. */
   selectedTopics: Topic[];
   /** True once the user has completed topic selection at least once. */
   onboarded: boolean;
@@ -24,9 +27,10 @@ function toggleId(list: string[], id: string): string[] {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  // Upvotes and saves are intentionally in-memory only for now.
+  // Upvotes, saves, and read-marks are intentionally in-memory only for now.
   const [upvotedIds, setUpvotedIds] = useState<string[]>([]);
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [readIds, setReadIds] = useState<string[]>([]);
   const [selectedTopics, setSelectedTopicsState] = useState<Topic[]>([]);
   const [onboarded, setOnboarded] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -48,6 +52,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const toggleUpvote = useCallback((id: string) => setUpvotedIds((prev) => toggleId(prev, id)), []);
   const toggleSave = useCallback((id: string) => setSavedIds((prev) => toggleId(prev, id)), []);
+  const markRead = useCallback(
+    (id: string) => setReadIds((prev) => (prev.includes(id) ? prev : [...prev, id])),
+    [],
+  );
 
   const setSelectedTopics = useCallback((topics: Topic[]) => {
     setSelectedTopicsState(topics);
@@ -59,13 +67,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => ({
       upvotedIds,
       savedIds,
+      readIds,
       toggleUpvote,
       toggleSave,
+      markRead,
       selectedTopics,
       onboarded,
       setSelectedTopics,
     }),
-    [upvotedIds, savedIds, toggleUpvote, toggleSave, selectedTopics, onboarded, setSelectedTopics],
+    [upvotedIds, savedIds, readIds, toggleUpvote, toggleSave, markRead, selectedTopics, onboarded, setSelectedTopics],
   );
 
   if (!hydrated) return null;

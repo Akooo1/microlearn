@@ -81,5 +81,8 @@
   },
   "medium": {
     "book": "book"
+  },
+  "common": {
+    "back": "Back"
   }
 }

@@ -1,18 +1,21 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { DiamondDivider, GirihStar } from '@/components/Girih';
+import { LanguageChips } from '@/components/LanguageSwitcher';
 import TopicPicker from '@/components/TopicPicker';
-import { APP_NAME, colors } from '@/constants/app';
+import { APP_NAME, fonts } from '@/constants/app';
 import type { Topic } from '@/data/cards';
 import { useStore } from '@/lib/store';
+import { useTheme } from '@/lib/theme';
 
 export default function OnboardingScreen() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const { setSelectedTopics } = useStore();
   const [selection, setSelection] = useState<Topic[]>([]);
 
@@ -26,30 +29,45 @@ export default function OnboardingScreen() {
     router.replace('/');
   };
 
+  const disabled = selection.length === 0;
+
   return (
-    <View
-      style={[
-        styles.container,
-        { paddingTop: insets.top + 32, paddingBottom: Math.max(insets.bottom, 16) + 16 },
-      ]}
-    >
-      <Text style={styles.brand}>{APP_NAME}</Text>
-      <Text style={styles.title}>{t('onboarding.title')}</Text>
-      <Text style={styles.subtitle}>{t('onboarding.subtitle')}</Text>
+    <View style={[styles.container, { backgroundColor: colors.bg, paddingTop: insets.top + 32 }]}>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <GirihStar size={44} color={colors.accent} strokeWidth={1.6} />
+        <Text style={[styles.wordmark, { color: colors.text }]}>{APP_NAME}</Text>
+        <Text style={[styles.subtitle, { color: colors.textSecondary }]}>{t('app.tagline')}</Text>
 
-      <View style={styles.picker}>
+        <View style={styles.divider}>
+          <DiamondDivider width={220} color={colors.accent} opacity={0.55} />
+        </View>
+
+        <Text style={[styles.sectionLabel, { color: colors.textTertiary }]}>
+          {t('onboarding.languageLabel').toUpperCase()}
+        </Text>
+        <LanguageChips />
+
+        <Text style={[styles.sectionLabel, { color: colors.textTertiary }]}>
+          {t('onboarding.topicsLabel').toUpperCase()}
+        </Text>
         <TopicPicker selected={selection} onToggle={toggle} />
-      </View>
+        <Text style={[styles.helper, { color: colors.textTertiary }]}>
+          {t('onboarding.topicsHelper')}
+        </Text>
+      </ScrollView>
 
-      <View style={styles.footer}>
-        <LanguageSwitcher />
+      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 16) + 12 }]}>
         <Pressable
           onPress={start}
-          disabled={selection.length === 0}
-          style={[styles.startButton, selection.length === 0 && styles.startButtonDisabled]}
+          disabled={disabled}
           accessibilityRole="button"
+          style={[styles.cta, { backgroundColor: colors.accent }, disabled && styles.ctaDisabled]}
         >
-          <Text style={styles.startText}>{t('onboarding.start')}</Text>
+          <Text style={[styles.ctaLabel, { color: colors.onAccent }]}>{t('onboarding.start')}</Text>
         </Pressable>
       </View>
     </View>
@@ -59,46 +77,57 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+  },
+  scroll: {
+    flex: 1,
+  },
+  content: {
     paddingHorizontal: 28,
+    paddingBottom: 24,
   },
-  brand: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: colors.accent,
-  },
-  title: {
-    fontSize: 30,
-    lineHeight: 38,
-    fontWeight: '700',
-    color: colors.text,
-    marginTop: 24,
+  wordmark: {
+    fontFamily: fonts.display,
+    fontSize: 40,
+    marginTop: 18,
   },
   subtitle: {
+    fontFamily: fonts.ui,
     fontSize: 16,
     lineHeight: 24,
-    color: colors.textMuted,
-    marginTop: 12,
+    marginTop: 10,
   },
-  picker: {
-    flex: 1,
-    justifyContent: 'center',
+  divider: {
+    marginTop: 24,
+    marginBottom: 4,
+  },
+  sectionLabel: {
+    fontFamily: fonts.uiSemiBold,
+    fontSize: 13,
+    letterSpacing: 0.78,
+    marginTop: 28,
+    marginBottom: 14,
+  },
+  helper: {
+    fontFamily: fonts.ui,
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 14,
   },
   footer: {
-    gap: 16,
+    paddingHorizontal: 28,
+    paddingTop: 12,
   },
-  startButton: {
-    backgroundColor: colors.accent,
-    borderRadius: 28,
-    paddingVertical: 16,
+  cta: {
+    height: 56,
+    borderRadius: 16,
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  startButtonDisabled: {
+  ctaDisabled: {
     opacity: 0.4,
   },
-  startText: {
+  ctaLabel: {
+    fontFamily: fonts.uiSemiBold,
     fontSize: 17,
-    fontWeight: '700',
-    color: '#FFFFFF',
   },
 });

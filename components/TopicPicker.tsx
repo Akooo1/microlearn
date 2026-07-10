@@ -1,31 +1,41 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { colors } from '@/constants/app';
+import { fonts } from '@/constants/app';
 import { TOPICS, type Topic } from '@/data/cards';
+import { useTheme } from '@/lib/theme';
 
 interface Props {
   selected: Topic[];
   onToggle: (topic: Topic) => void;
 }
 
+/** Multi-select topic chips: selected = topic tint + deep color + check suffix. */
 export default function TopicPicker({ selected, onToggle }: Props) {
   const { t } = useTranslation();
+  const { colors, topic } = useTheme();
 
   return (
     <View style={styles.wrap}>
-      {TOPICS.map((topic) => {
-        const active = selected.includes(topic);
+      {TOPICS.map((id) => {
+        const active = selected.includes(id);
+        const tc = topic(id);
         return (
           <Pressable
-            key={topic}
-            onPress={() => onToggle(topic)}
-            style={[styles.chip, active && styles.chipActive]}
+            key={id}
+            onPress={() => onToggle(id)}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
+            style={[
+              styles.chip,
+              active
+                ? { backgroundColor: tc.tint, borderColor: tc.deep }
+                : { borderColor: colors.border },
+            ]}
           >
-            <Text style={[styles.chipText, active && styles.chipTextActive]}>
-              #{t(`topics.${topic}`)}
+            <Text style={[styles.label, { color: active ? tc.deep : colors.text }]}>
+              #{t(`topics.${id}`)}
+              {active ? ' ✓' : ''}
             </Text>
           </Pressable>
         );
@@ -38,26 +48,16 @@ const styles = StyleSheet.create({
   wrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
+    gap: 10,
   },
   chip: {
-    paddingVertical: 14,
-    paddingHorizontal: 22,
-    borderRadius: 28,
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
   },
-  chipActive: {
-    backgroundColor: colors.accent,
-    borderColor: colors.accent,
-  },
-  chipText: {
-    fontSize: 17,
-    fontWeight: '600',
-    color: colors.text,
-  },
-  chipTextActive: {
-    color: '#FFFFFF',
+  label: {
+    fontFamily: fonts.uiMedium,
+    fontSize: 15,
   },
 });
