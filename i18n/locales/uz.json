@@ -1,0 +1,50 @@
+{
+  "app": {
+    "tagline": "Kitob, maqola va podkastlardan saralangan fikrlar"
+  },
+  "languages": {
+    "uz": "Oʻzbekcha",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "tabs": {
+    "feed": "Lenta",
+    "topics": "Mavzular",
+    "saved": "Saqlangan",
+    "profile": "Profil"
+  },
+  "topics": {
+    "habits": "Odatlar",
+    "money": "Pul",
+    "leadership": "Liderlik",
+    "philosophy": "Falsafa",
+    "health": "Salomatlik"
+  },
+  "card": {
+    "upvote": "Yoqdi",
+    "save": "Saqlash",
+    "saved": "Saqlandi"
+  },
+  "feed": {
+    "empty": "Tanlangan mavzular boʻyicha kartalar yoʻq. Mavzularni oʻzgartirib koʻring."
+  },
+  "savedScreen": {
+    "title": "Saqlangan",
+    "empty": "Hali hech narsa saqlamadingiz. Kartadagi «Saqlash» tugmasini bosing."
+  },
+  "onboarding": {
+    "title": "Qaysi mavzular sizni qiziqtiradi?",
+    "subtitle": "Kamida bitta mavzu tanlang — lenta shunga moslashadi.",
+    "start": "Boshlash"
+  },
+  "topicsScreen": {
+    "title": "Mavzular",
+    "subtitle": "Lentangizda koʻrmoqchi boʻlgan mavzularni tanlang."
+  },
+  "profile": {
+    "title": "Profil",
+    "language": "Til",
+    "myTopics": "Mening mavzularim",
+    "editTopics": "Oʻzgartirish"
+  }
+}
