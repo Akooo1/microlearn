@@ -1,20 +1,16 @@
 import { useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { Redirect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import IdeaCard from '@/components/IdeaCard';
-import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { colors } from '@/constants/app';
 import { cards, type IdeaCard as IdeaCardData } from '@/data/cards';
 import { useStore } from '@/lib/store';
 
 export default function FeedScreen() {
   const { t } = useTranslation();
-  const { onboarded, selectedTopics } = useStore();
+  const { selectedTopics } = useStore();
   const [pageHeight, setPageHeight] = useState(0);
-
-  if (!onboarded) return <Redirect href="/onboarding" />;
 
   const visibleCards = cards.filter((card) => selectedTopics.includes(card.topic));
 
@@ -44,9 +40,6 @@ export default function FeedScreen() {
           />
         )
       )}
-      <View style={styles.switcher}>
-        <LanguageSwitcher />
-      </View>
     </View>
   );
 }
@@ -67,10 +60,5 @@ const styles = StyleSheet.create({
     lineHeight: 26,
     color: colors.textMuted,
     textAlign: 'center',
-  },
-  switcher: {
-    position: 'absolute',
-    top: 60,
-    right: 20,
   },
 });
