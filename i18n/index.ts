@@ -44,4 +44,10 @@ export async function setLanguage(lng: Language): Promise<void> {
   await AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, lng).catch(() => {});
 }
 
+/** Localized digit grouping: "1 284" for uz/ru (narrow space), "1,284" for en. */
+export function formatNumber(n: number, lng?: string): string {
+  const separator = (lng ?? i18n.language) === 'en' ? ',' : ' ';
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+}
+
 export default i18n;

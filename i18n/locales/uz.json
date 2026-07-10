@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "Kitob, maqola va podkastlardan saralangan fikrlar"
+    "tagline": "Kitoblar, maqolalar va podkastlardan saralangan teran fikrlar. Har kuni, ikki daqiqada."
   },
   "languages": {
     "uz": "Oʻzbekcha",
@@ -8,43 +8,78 @@
     "en": "English"
   },
   "tabs": {
-    "feed": "Lenta",
+    "books": "Kitoblar",
     "topics": "Mavzular",
     "saved": "Saqlangan",
     "profile": "Profil"
   },
   "topics": {
-    "habits": "Odatlar",
-    "money": "Pul",
-    "leadership": "Liderlik",
-    "philosophy": "Falsafa",
-    "health": "Salomatlik"
+    "habits": "odatlar",
+    "money": "pul",
+    "leadership": "liderlik",
+    "philosophy": "falsafa",
+    "health": "salomatlik"
+  },
+  "counts": {
+    "books_one": "{{count}} ta kitob",
+    "books_other": "{{count}} ta kitob",
+    "ideas_one": "{{count}} ta fikr",
+    "ideas_other": "{{count}} ta fikr",
+    "chapters_one": "{{count}} ta bob",
+    "chapters_other": "{{count}} ta bob",
+    "read": "{{count}} ta oʻqildi"
+  },
+  "onboarding": {
+    "languageLabel": "Til · Язык · Language",
+    "topicsLabel": "Qiziqqan mavzularingizni tanlang",
+    "topicsHelper": "Kamida bitta mavzu tanlang. Keyin oʻzgartirish mumkin.",
+    "start": "Boshlash"
+  },
+  "library": {
+    "title": "Kitoblar",
+    "subtitle": "Tanlangan mavzularingiz boʻyicha",
+    "empty": "Mavzu tanlanmagan. Profildagi «Mavzularim» boʻlimidan mavzu tanlang — kitoblar shu yerda koʻrinadi."
+  },
+  "book": {
+    "chapters": "Boblar",
+    "comingSoon": "Tez kunda",
+    "chapterN": "{{n}}-bob"
+  },
+  "reader": {
+    "nextHint": "Keyingi fikr — yuqoriga suring",
+    "chapterDone": "Bob yakunlandi",
+    "nextChapter": "Keyingi bob",
+    "backToBook": "Kitobga qaytish"
   },
   "card": {
     "upvote": "Yoqdi",
     "save": "Saqlash",
     "saved": "Saqlandi"
   },
-  "feed": {
-    "empty": "Tanlangan mavzular boʻyicha kartalar yoʻq. Mavzularni oʻzgartirib koʻring."
+  "toast": {
+    "savedMessage": "Saqlanganlarga qoʻshildi",
+    "undo": "Bekor qilish"
   },
   "savedScreen": {
     "title": "Saqlangan",
-    "empty": "Hali hech narsa saqlamadingiz. Kartadagi «Saqlash» tugmasini bosing."
-  },
-  "onboarding": {
-    "title": "Qaysi mavzular sizni qiziqtiradi?",
-    "subtitle": "Kamida bitta mavzu tanlang — lenta shunga moslashadi.",
-    "start": "Boshlash"
+    "emptyTitle": "Hozircha boʻsh",
+    "emptyText": "Yoqqan fikringizni belgilab qoʻying — u shu yerda, doim qoʻl ostingizda boʻladi.",
+    "goToLibrary": "Kutubxonaga oʻtish"
   },
   "topicsScreen": {
-    "title": "Mavzular",
-    "subtitle": "Lentangizda koʻrmoqchi boʻlgan mavzularni tanlang."
+    "title": "Mavzular"
   },
   "profile": {
     "title": "Profil",
     "language": "Til",
-    "myTopics": "Mening mavzularim",
-    "editTopics": "Oʻzgartirish"
+    "myTopics": "Mavzularim",
+    "addTopic": "+ qoʻshish",
+    "stats": "Statistika",
+    "statRead": "Oʻqilgan fikrlar",
+    "statSaved": "Saqlanganlar",
+    "statTopics": "Mavzular"
+  },
+  "medium": {
+    "book": "kitob"
   }
 }

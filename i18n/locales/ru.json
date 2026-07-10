@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "Отборные идеи из книг, статей и подкастов"
+    "tagline": "Отборные глубокие мысли из книг, статей и подкастов. Каждый день, за две минуты."
   },
   "languages": {
     "uz": "Oʻzbekcha",
@@ -8,43 +8,84 @@
     "en": "English"
   },
   "tabs": {
-    "feed": "Лента",
+    "books": "Книги",
     "topics": "Темы",
     "saved": "Сохранённое",
     "profile": "Профиль"
   },
   "topics": {
-    "habits": "Привычки",
-    "money": "Деньги",
-    "leadership": "Лидерство",
-    "philosophy": "Философия",
-    "health": "Здоровье"
+    "habits": "привычки",
+    "money": "деньги",
+    "leadership": "лидерство",
+    "philosophy": "философия",
+    "health": "здоровье"
+  },
+  "counts": {
+    "books_one": "{{count}} книга",
+    "books_few": "{{count}} книги",
+    "books_many": "{{count}} книг",
+    "books_other": "{{count}} книги",
+    "ideas_one": "{{count}} идея",
+    "ideas_few": "{{count}} идеи",
+    "ideas_many": "{{count}} идей",
+    "ideas_other": "{{count}} идеи",
+    "chapters_one": "{{count}} глава",
+    "chapters_few": "{{count}} главы",
+    "chapters_many": "{{count}} глав",
+    "chapters_other": "{{count}} главы",
+    "read": "{{count}} прочитано"
+  },
+  "onboarding": {
+    "languageLabel": "Til · Язык · Language",
+    "topicsLabel": "Выберите интересные темы",
+    "topicsHelper": "Выберите хотя бы одну тему. Потом это можно изменить.",
+    "start": "Начать"
+  },
+  "library": {
+    "title": "Книги",
+    "subtitle": "По выбранным темам",
+    "empty": "Темы не выбраны. Отметьте темы в разделе «Мои темы» профиля — книги появятся здесь."
+  },
+  "book": {
+    "chapters": "Главы",
+    "comingSoon": "Скоро",
+    "chapterN": "Глава {{n}}"
+  },
+  "reader": {
+    "nextHint": "Следующая мысль — смахните вверх",
+    "chapterDone": "Глава завершена",
+    "nextChapter": "Следующая глава",
+    "backToBook": "К книге"
   },
   "card": {
     "upvote": "Нравится",
     "save": "Сохранить",
     "saved": "Сохранено"
   },
-  "feed": {
-    "empty": "Нет карточек по выбранным темам. Попробуйте изменить выбор тем."
+  "toast": {
+    "savedMessage": "Добавлено в сохранённое",
+    "undo": "Отменить"
   },
   "savedScreen": {
     "title": "Сохранённое",
-    "empty": "Вы пока ничего не сохранили. Нажмите «Сохранить» на карточке."
-  },
-  "onboarding": {
-    "title": "Какие темы вам интересны?",
-    "subtitle": "Выберите хотя бы одну тему — лента подстроится под вас.",
-    "start": "Начать"
+    "emptyTitle": "Пока пусто",
+    "emptyText": "Отметьте понравившуюся мысль — она останется здесь, всегда под рукой.",
+    "goToLibrary": "В библиотеку"
   },
   "topicsScreen": {
-    "title": "Темы",
-    "subtitle": "Выберите темы, которые хотите видеть в ленте."
+    "title": "Темы"
   },
   "profile": {
     "title": "Профиль",
     "language": "Язык",
     "myTopics": "Мои темы",
-    "editTopics": "Изменить"
+    "addTopic": "+ добавить",
+    "stats": "Статистика",
+    "statRead": "Прочитано идей",
+    "statSaved": "Сохранено",
+    "statTopics": "Темы"
+  },
+  "medium": {
+    "book": "книга"
   }
 }

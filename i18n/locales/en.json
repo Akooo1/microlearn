@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "Distilled ideas from books, articles, and podcasts"
+    "tagline": "Distilled deep ideas from books, articles, and podcasts. Every day, in two minutes."
   },
   "languages": {
     "uz": "Oʻzbekcha",
@@ -8,43 +8,78 @@
     "en": "English"
   },
   "tabs": {
-    "feed": "Feed",
+    "books": "Books",
     "topics": "Topics",
     "saved": "Saved",
     "profile": "Profile"
   },
   "topics": {
-    "habits": "Habits",
-    "money": "Money",
-    "leadership": "Leadership",
-    "philosophy": "Philosophy",
-    "health": "Health"
+    "habits": "habits",
+    "money": "money",
+    "leadership": "leadership",
+    "philosophy": "philosophy",
+    "health": "health"
+  },
+  "counts": {
+    "books_one": "{{count}} book",
+    "books_other": "{{count}} books",
+    "ideas_one": "{{count}} idea",
+    "ideas_other": "{{count}} ideas",
+    "chapters_one": "{{count}} chapter",
+    "chapters_other": "{{count}} chapters",
+    "read": "{{count}} read"
+  },
+  "onboarding": {
+    "languageLabel": "Til · Язык · Language",
+    "topicsLabel": "Pick the topics you care about",
+    "topicsHelper": "Pick at least one topic. You can change this later.",
+    "start": "Get started"
+  },
+  "library": {
+    "title": "Books",
+    "subtitle": "Based on your topics",
+    "empty": "No topics selected. Pick topics under “My topics” in your profile and books will appear here."
+  },
+  "book": {
+    "chapters": "Chapters",
+    "comingSoon": "Coming soon",
+    "chapterN": "Chapter {{n}}"
+  },
+  "reader": {
+    "nextHint": "Next idea — swipe up",
+    "chapterDone": "Chapter complete",
+    "nextChapter": "Next chapter",
+    "backToBook": "Back to book"
   },
   "card": {
     "upvote": "Upvote",
     "save": "Save",
     "saved": "Saved"
   },
-  "feed": {
-    "empty": "No cards for your selected topics. Try changing your topic selection."
+  "toast": {
+    "savedMessage": "Added to Saved",
+    "undo": "Undo"
   },
   "savedScreen": {
     "title": "Saved",
-    "empty": "Nothing saved yet. Tap “Save” on a card."
-  },
-  "onboarding": {
-    "title": "Which topics interest you?",
-    "subtitle": "Pick at least one topic — your feed will adapt to it.",
-    "start": "Get started"
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "Bookmark an idea you like — it will stay here, always at hand.",
+    "goToLibrary": "Go to library"
   },
   "topicsScreen": {
-    "title": "Topics",
-    "subtitle": "Choose the topics you want to see in your feed."
+    "title": "Topics"
   },
   "profile": {
     "title": "Profile",
     "language": "Language",
     "myTopics": "My topics",
-    "editTopics": "Edit"
+    "addTopic": "+ add",
+    "stats": "Stats",
+    "statRead": "Ideas read",
+    "statSaved": "Saved",
+    "statTopics": "Topics"
+  },
+  "medium": {
+    "book": "book"
   }
 }
